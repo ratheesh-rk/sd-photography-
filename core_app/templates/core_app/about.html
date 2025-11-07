@@ -1,0 +1,145 @@
+{% extends 'core_app/base.html' %}
+{% load static %}
+
+{% block title %}About SD Photography - Wedding Photographers Bangalore, Hyderabad, Chennai, Kerala, Dubai{% endblock %}
+
+{% block meta_description %}Meet SD Photography team serving Bangalore, Hyderabad, Chennai, Kerala & Dubai. 15+ years experience, 1000+ weddings captured across South India. Professional wedding photographers you can trust.{% endblock %}
+
+{% block meta_keywords %}about SD Photography, wedding photographer Bangalore, Hyderabad wedding photography, Chennai wedding photographer, Kerala wedding photography, Dubai wedding photographer, South India photography team{% endblock %}
+
+{% block og_title %}About SD Photography - Wedding Photographers Bangalore, Hyderabad, Chennai, Kerala, Dubai{% endblock %}
+
+{% block twitter_title %}About SD Photography - Wedding Photographers Bangalore, Hyderabad, Chennai, Kerala, Dubai{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">About</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<!-- About Hero Section -->
+<section class="about-hero text-center" style="display: flex; align-items: center; justify-content: center; min-height: 320px;">
+    <div class="container">
+        <div class="about-hero-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+            <h1 class="about-title" style="text-align: center; font-family: 'Playfair Display', serif;">About SD Photography</h1>
+            <p class="about-subtitle" style="text-align: center; font-family: 'Inter', sans-serif;">Capturing love stories with artistic vision and timeless elegance</p>
+        </div>
+    </div>
+</section>
+
+<!-- About Story Section -->
+<section class="about-story text-center">
+    <div class="container">
+        <div class="about-story-content" style="display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap;">
+            <div class="about-story-text" style="max-width: 500px; min-width: 220px; text-align: left;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-style: italic; font-weight: 600;">Our Story: Through the Lens of Love</h2>
+                <p style="font-family: 'Inter', sans-serif; font-size: 1.1rem;">What began as a heartfelt desire to preserve the beauty of love has blossomed into a journey of over 15 years, capturing timeless moments across <strong>Bangalore, Hyderabad, Chennai, Kerala, and Dubai</strong>. SD Photography was born out of a simple, powerful belief — <span style="font-style: italic;">every love story deserves to be told beautifully.</span></p>
+                <p style="font-family: 'Inter', sans-serif; font-size: 1.1rem;">From tech-savvy celebrations in Bangalore to royal weddings in Hyderabad, traditional Tamil ceremonies in Chennai, scenic backwater weddings in Kerala, and luxurious destination celebrations in Dubai — our lens has witnessed joy, laughter, tears, and promises that last a lifetime. We've had the honor of documenting more than <span style="font-style: italic;">1000 unique weddings</span> across South India and the UAE, each with its own cultural rhythm, emotion, and charm.</p>
+                <p style="font-family: 'Inter', sans-serif; font-size: 1.1rem;">Whether it's an intimate traditional ceremony in a Chennai temple, a grand palace wedding in Hyderabad, a modern celebration in Bangalore, a backwater ceremony in Kerala, or a luxury destination wedding in Dubai, we bring the same passion, dedication, and cultural sensitivity to every frame. Our work isn't just about photography — <span style="font-style: italic;">it's about capturing the essence of love in all its cultural forms across our beautiful service regions.</span></p>
+            </div>
+            <div class="about-story-image" style="display: flex; align-items: center; justify-content: center;">
+                <div class="about-photo" style="width: 180px; height: 180px; border-radius: 50%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: #aaa; overflow: hidden;">
+                    <img src="{% static 'images/logos/logo1.png' %}" alt="SD Photography Story Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Founder Section -->
+<section class="about-founder" style="border-bottom: none !important; margin-bottom: 0 !important; padding-bottom: 100px !important;">
+    <div class="container">
+        <div class="founder-content" style="display: flex; align-items: flex-start; justify-content: flex-start; gap: 2rem; flex-wrap: wrap;">
+            
+            <!-- Founder Image -->
+            <div class="founder-image" style="margin-top: 30px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: flex-start;">
+                <div class="founder-photo" style="width: 500px; height: 650px; border-radius: 24px; background: #e0e0e0; display: flex; align-items: center; justify-content: center; font-size: 7rem; color: #aaa; overflow: hidden;">
+                    <img src="{% static 'images/uploads/banner/founder.jpg' %}" 
+                         alt="Founder - Siju Doss" 
+                         style="width: 100%; height: 100%; object-fit: cover; border-radius: 24px;" />
+                </div>
+            </div>
+
+            <!-- Founder Info -->
+            <div class="founder-info" style="max-width: 700px; min-width: 260px; margin: 0; text-align: left; flex: 1 1 420px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-style: italic; font-weight: 600;">
+                    Meet Our Founder
+                </h2>
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 2.1rem; font-style: italic;">
+                    Siju Doss
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic;">
+                    Lead Photographer & Creative Director
+                </h3>
+                <p class="founder-bio" style="font-family: 'Inter', sans-serif; font-size: 1.1rem;">
+                    At the heart of SD Photography is our Founder, Lead Photographer, and Creative Director, a passionate visual storyteller with over 
+                    <span style="font-style: italic;">15 years of global experience</span>. With a deep understanding of diverse cultures and wedding traditions, they've photographed love stories across continents, always with one goal — to tell each couple's story in the most genuine and artistic way possible.
+                </p>
+                <p class="founder-bio" style="font-family: 'Inter', sans-serif; font-size: 1.1rem;">
+                    Their signature style blends <span style="font-style: italic;">technical mastery with emotional depth</span>, capturing fleeting moments with precision, heart, and soul. From grand Indian weddings to elegant Dubai events, they ensure that every photo reflects the couple's personality and vision — not just how the day looked, but how it felt.
+                </p>
+                <p class="founder-bio" style="font-family: 'Inter', sans-serif; font-size: 1.1rem;">
+                    Under their artistic direction, SD Photography has become a trusted name, loved by over 
+                    <span style="font-style: italic;">1000 happy clients</span>, including notable celebrity weddings. They believe that no two weddings are alike — and that's exactly what makes each story worth telling.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Call to Action Section -->
+<section class="about-cta text-center" style="margin-top: 0; padding-top: 4rem; border-top: none !important; background: white !important;">
+    <div class="container">
+        <div class="cta-content" style="text-align: center;">
+            <h2 style="margin-bottom: 1.5rem; font-family: 'Playfair Display', serif;">Ready to Create Beautiful Memories?</h2>
+            <p style="margin-bottom: 2.2rem; font-family: 'Inter', sans-serif;">Let's discuss your vision and create a photography package that's perfect for your special day.</p>
+            <div class="cta-buttons" style="justify-content: center; display: flex; gap: 0.5rem; align-items: center;">
+                <a href="{% url 'home' %}#contact" class="btn btn-primary about-btn-fix">Get in Touch</a>
+                <a href="{% url 'portfolio' %}" class="btn btn-secondary about-btn-fix">View Our Portfolio</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .about-btn-fix {
+        min-width: 160px;
+        padding: 0.85rem 1.7rem;
+        font-size: 1.05rem;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none !important;
+        border-radius: 50px;
+        font-weight: 500;
+        box-sizing: border-box;
+        border: 2px solid #111;
+        transition: all 0.2s;
+        font-family: 'Inter', sans-serif;
+    }
+    .about-btn-fix.btn-primary {
+        background: #111;
+        color: #fff;
+    }
+    .about-btn-fix.btn-primary:hover {
+        background: #fff;
+        color: #111;
+        border-color: #111;
+    }
+    .about-btn-fix.btn-secondary {
+        background: #fff;
+        color: #111;
+    }
+    .about-btn-fix.btn-secondary:hover {
+        background: #111;
+        color: #fff;
+        border-color: #111;
+    }
+</style>
+{% endblock %}

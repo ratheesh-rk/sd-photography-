@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Web3Forms - Browser Test</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 600px; 
+            margin: 50px auto; 
+            padding: 20px; 
+            background: #f5f5f5;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, textarea, select { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+            font-size: 16px;
+        }
+        button { 
+            background: #007bff; 
+            color: white; 
+            padding: 12px 30px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 16px;
+        }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .alert { 
+            padding: 15px; 
+            margin: 20px 0; 
+            border-radius: 5px; 
+            display: none; 
+        }
+        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .log { 
+            background: #f8f9fa; 
+            border: 1px solid #dee2e6; 
+            padding: 15px; 
+            margin-top: 20px; 
+            border-radius: 5px; 
+            font-family: monospace; 
+            font-size: 12px; 
+            max-height: 300px; 
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>🧪 Web3Forms Browser Test</h1>
+        <p><strong>Access Key:</strong> <code>09035cf4-06f3-4f4c-827c-0dcbcd69b798</code></p>
+        <p><strong>Target Email:</strong> <code>sdphotographya@gmail.com</code></p>
+        
+        <div id="message" class="alert"></div>
+        
+        <form id="testForm" method="POST" action="https://api.web3forms.com/submit">
+            <!-- Web3Forms Configuration -->
+            <input type="hidden" name="access_key" value="09035cf4-06f3-4f4c-827c-0dcbcd69b798">
+            <input type="hidden" name="subject" value="🧪 BROWSER TEST - SD Photography Web3Forms">
+            <input type="hidden" name="from_name" value="SD Photography Website Test">
+            <input type="hidden" name="redirect" value="false">
+            
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" value="Browser Test User" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" value="test@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" value="+1234567890">
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="4" required>This is a BROWSER TEST to verify Web3Forms integration is working correctly for SD Photography website. Testing access key: 09035cf4-06f3-4f4c-827c-0dcbcd69b798</textarea>
+            </div>
+            
+            <!-- Honeypot for spam protection -->
+            <input type="text" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+            
+            <button type="submit" id="submitBtn">🚀 Send Test Message</button>
+        </form>
+        
+        <div id="log" class="log"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('testForm');
+        const messageDiv = document.getElementById('message');
+        const logDiv = document.getElementById('log');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `[${timestamp}] ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+        
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `alert alert-${type}`;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 10000);
+        }
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            log('🧪 Starting Web3Forms browser test...');
+            
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '⏳ Sending...';
+            submitBtn.disabled = true;
+            
+            const formData = new FormData(form);
+            
+            log('📋 Form data:');
+            for (let [key, value] of formData.entries()) {
+                log(`  ${key}: ${value}`);
+            }
+            
+            log('📡 Submitting to Web3Forms API...');
+            
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                },
+                body: formData
+            })
+            .then(response => {
+                log(`📊 Response status: ${response.status}`);
+                log(`📊 Response headers: ${JSON.stringify(Object.fromEntries(response.headers))}`);
+                return response.json();
+            })
+            .then(data => {
+                log(`📧 Web3Forms response: ${JSON.stringify(data, null, 2)}`);
+                
+                if (data.success) {
+                    log('✅ SUCCESS! Email should be sent to sdphotographya@gmail.com');
+                    showMessage('✅ SUCCESS! Test email sent successfully. Check your inbox at sdphotographya@gmail.com', 'success');
+                    form.reset();
+                } else {
+                    log(`❌ FAILED: ${data.message || 'Unknown error'}`);
+                    showMessage('❌ ERROR: ' + (data.message || 'Unknown error occurred'), 'error');
+                }
+            })
+            .catch(error => {
+                log(`❌ Network error: ${error.message}`);
+                showMessage('❌ NETWORK ERROR: ' + error.message, 'error');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                log('🏁 Test completed');
+            });
+        });
+        
+        // Initialize log
+        log('🚀 Web3Forms Browser Test initialized');
+        log('🔑 Access Key: 09035cf4-06f3-4f4c-827c-0dcbcd69b798');
+        log('📧 Target Email: sdphotographya@gmail.com');
+    </script>
+</body>
+</html>

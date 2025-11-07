@@ -1,0 +1,49 @@
+{% extends 'core_app/base.html' %}
+{% load static %}
+
+{% block title %}Wedding Photographer Bangalore - SD Photography{% endblock %}
+
+{% block meta_description %}Professional wedding photographer in Bangalore. Capturing modern and traditional weddings across Bangalore's best venues. Book your Bangalore wedding photography today!{% endblock %}
+
+{% block meta_keywords %}wedding photographer Bangalore, Bangalore wedding photography, candid photography Bangalore, pre-wedding shoot Bangalore, engagement photography Bangalore{% endblock %}
+
+{% block content %}
+<section class="location-hero" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{% static 'images/banner/baground/1.jpg' %}'); background-size: cover; background-position: center; min-height: 60vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="hero-content text-center" style="color: white;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Wedding Photography in Bangalore</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Capturing love stories in India's Silicon Valley</p>
+            <a href="{% url 'home' %}#contact" class="btn btn-primary">Book Your Bangalore Wedding</a>
+        </div>
+    </div>
+</section>
+
+<section class="location-content" style="padding: 80px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <h2>Why Choose SD Photography for Your Bangalore Wedding?</h2>
+                <p>Bangalore, the Garden City and India's Silicon Valley, offers a unique blend of modern venues and traditional settings for your special day. Our team understands the city's diverse wedding culture and captures both contemporary celebrations and traditional ceremonies with equal expertise.</p>
+                
+                <h3>Popular Bangalore Wedding Venues We Cover:</h3>
+                <ul>
+                    <li>Luxury hotels like The Leela Palace, ITC Gardenia, and JW Marriott</li>
+                    <li>Heritage venues and palace hotels</li>
+                    <li>Garden venues and outdoor locations</li>
+                    <li>Corporate venues and tech park locations</li>
+                    <li>Traditional halls and community centers</li>
+                </ul>
+                
+                <h3>Our Bangalore Wedding Photography Services:</h3>
+                <ul>
+                    <li>Full-day wedding coverage</li>
+                    <li>Pre-wedding shoots at iconic Bangalore locations</li>
+                    <li>Engagement photography</li>
+                    <li>Reception and party coverage</li>
+                    <li>Candid and traditional photography styles</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

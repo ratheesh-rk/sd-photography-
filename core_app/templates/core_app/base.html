@@ -1,0 +1,316 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SD Photography{% endblock %}</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="{% block meta_description %}Professional wedding photography in Bangalore, Hyderabad, Chennai, Kerala & Dubai. Award-winning photographers capturing love stories across South India and UAE. 15+ years experience, 1000+ happy couples.{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}wedding photographer Bangalore, wedding photography Hyderabad, Chennai wedding photographer, Kerala wedding photography, Dubai wedding photographer, South India wedding photography, destination wedding photographer, candid photography, pre-wedding shoot{% endblock %}">
+    <meta name="author" content="SD Photography">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="{% block og_title %}SD Photography{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Professional wedding photography in Kerala and Dubai. Capturing love stories with artistic vision and timeless elegance.{% endblock %}">
+        <meta property="og:image" content="{% block og_image %}{% static 'images/logos/logo_1_original.png' %}{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}{{ request.build_absolute_uri }}{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SD Photography">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}SD Photography{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Professional wedding photography in Kerala and Dubai. Capturing love stories with artistic vision and timeless elegance.{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}{% static 'images/logos/logo_1_original.png' %}{% endblock %}">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{% block canonical_url %}{{ request.build_absolute_uri }}{% endblock %}">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "SD Photography",
+        "description": "Professional wedding photography services across Bangalore, Hyderabad, Chennai, Kerala, and Dubai. Specializing in candid photography, destination weddings, and pre-wedding shoots.",
+        "url": "{{ request.build_absolute_uri }}",
+        "telephone": "+91 94963 62042",
+        "email": "info@sdphotography.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kerala",
+            "addressRegion": "South India",
+            "addressCountry": "India"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "10.8505",
+            "longitude": "76.2711"
+        },
+        "openingHours": "Mo-Su 09:00-18:00",
+        "priceRange": "$$",
+        "serviceArea": [
+            {
+                "@type": "City",
+                "name": "Bangalore",
+                "addressRegion": "Karnataka",
+                "addressCountry": "India"
+            },
+            {
+                "@type": "City", 
+                "name": "Hyderabad",
+                "addressRegion": "Telangana",
+                "addressCountry": "India"
+            },
+            {
+                "@type": "City",
+                "name": "Chennai", 
+                "addressRegion": "Tamil Nadu",
+                "addressCountry": "India"
+            },
+            {
+                "@type": "State",
+                "name": "Kerala",
+                "addressCountry": "India"
+            },
+            {
+                "@type": "City",
+                "name": "Dubai",
+                "addressCountry": "UAE"
+            }
+        ],
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Wedding Photography Services",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Wedding Photography Bangalore",
+                        "description": "Complete wedding day photography coverage in Bangalore"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Wedding Photography Hyderabad",
+                        "description": "Professional wedding photography services in Hyderabad"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Wedding Photography Chennai",
+                        "description": "Candid wedding photography in Chennai"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Kerala Wedding Photography",
+                        "description": "Traditional and modern wedding photography in Kerala"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Dubai Wedding Photography",
+                        "description": "Luxury destination wedding photography in Dubai"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Pre-Wedding Shoot",
+                        "description": "Romantic pre-wedding photography sessions across South India and Dubai"
+                    }
+                }
+            ]
+        },
+        "sameAs": [
+            "https://www.instagram.com/sd._photographyinsta/",
+            "https://www.facebook.com/sijudossphotography"
+        ]
+    }
+    </script>
+    
+        <link rel="icon" type="image/png" href="{% static 'images/logos/favicon.original.png' %}">
+        <link rel="shortcut icon" type="image/png" href="{% static 'images/logos/favicon.original.png' %}">
+        <link rel="apple-touch-icon" href="{% static 'images/logos/favicon.original.png' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/wedding-bells-inspired.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="{% static 'css/style.css' %}" as="style">
+    <link rel="preload" href="{% static 'images/logos/logo_1_original.png' %}" as="image">
+    
+    <!-- DNS prefetch for external domains -->
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+
+    <script>
+        // Toggle to true only when debugging locally
+        window.SD_DEBUG = false;
+    </script>
+    
+    <!-- Prevent white flash on page load -->
+    <style>
+        body {
+            background: #000000 !important;
+        }
+        main, section:not(.hero) {
+            background: #ffffff;
+        }
+
+        /* Navbar logo size override */
+        .nav-logo .logo-image {
+            width: 140px;       /* desired width */
+            max-height: 40px;   /* constrain height so navbar stays aligned */
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Responsive: smaller on small screens */
+        @media (max-width: 768px) {
+            .nav-logo .logo-image {
+                width: 100px;
+                max-height: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#home">
+                    <img src="{% static 'images/logos/logo11.png' %}" alt="SD Photography - Professional Wedding Photographer Kerala Dubai" class="logo-image">
+                    <span class="logo-text"></span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="{% url 'home' %}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'about' %}" class="nav-link">About</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a href="{% url 'portfolio' %}" class="nav-link">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'home' %}#testimonials" class="nav-link">Testimonials</a>
+                    </li>
+                    {% comment %} <li class="nav-item">
+                        <a href="#instagram" class="nav-link">Instagram</a>
+                    </li> {% endcomment %}
+                    <li class="nav-item">
+                        <a href="{% url 'home' %}#faq" class="nav-link">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'home' %}#contact" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Breadcrumbs -->
+    {% block breadcrumbs %}{% endblock %}
+    
+    {% block content %}{% endblock %}
+    
+    <!-- Floating Action Button (FAB) -->
+    <div class="floating-action-button" id="floatingActionButton">
+        <button class="fab-main" id="fabMain" aria-label="Open contact options">
+            <i class="fa-regular fa-comment"></i>
+        </button>
+        <div class="fab-options" id="fabOptions">
+            <a href="https://wa.me/919496362042" target="_blank" class="fab-option" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com/sd._photographyinsta/?hl=en" target="_blank" class="fab-option" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SD Photography</h3>
+                    <p class="footer-description">Capturing love stories with artistic vision and timeless elegance. Your perfect moments, beautifully preserved.</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/sd._photographyinsta/?hl=en" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/sijudossphotography" target="_blank" aria-label="Facebook" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                        {% comment %} <a href="https://youtube.com/sdphotography" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://pinterest.com/sdphotography" target="_blank" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a> {% endcomment %}
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Our Services</h4>
+                    <ul class="footer-links">
+                        <li>Wedding Photography</li>
+                        <li>Engagement Sessions</li>
+                        <li>Pre-Wedding Shoots</li>
+                        <li>Portrait Sessions</li>
+                        <li>Destination Weddings</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>sdphotographyinsta@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 94963 62042</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Serving Bangalore, Hyderabad, Chennai, Kerala & Dubai</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 SD Photography. All rights reserved.</p>
+                    <p>Designed with ❤️ for capturing beautiful moments</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+    <script src="{% static 'js/wedding-bells-effects.js' %}"></script>
+    
+    <!-- reCAPTCHA removed - not using captcha for now -->
+</body>
+</html>

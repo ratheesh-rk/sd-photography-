@@ -1,0 +1,851 @@
+{% extends 'core_app/base.html' %}
+{% load static %}
+
+{% block title %}SD Photography - Wedding Photographer Bangalore, Hyderabad, Chennai, Kerala & Dubai{% endblock %}
+
+{% block meta_description %}Award-winning wedding photographer serving Bangalore, Hyderabad, Chennai, Kerala & Dubai. 15+ years experience, 1000+ couples. Specializing in candid photography, destination weddings & pre-wedding shoots across South India.{% endblock %}
+
+{% block meta_keywords %}wedding photographer Bangalore, Hyderabad wedding photography, Chennai wedding photographer, Kerala wedding photography, Dubai destination wedding, South India wedding photographer, candid photography Bangalore, pre-wedding shoot Hyderabad, engagement photography Chennai{% endblock %}
+
+{% block og_title %}SD Photography - Wedding Photographer Bangalore, Hyderabad, Chennai, Kerala & Dubai{% endblock %}
+
+{% block twitter_title %}SD Photography - Wedding Photographer Bangalore, Hyderabad, Chennai, Kerala & Dubai{% endblock %}
+
+{% block content %}
+<!-- Main Content -->
+<main>
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-video-container">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="{% static 'videos/video_1.mp4' %}" type="video/mp4">
+            </video>
+
+           
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">Turning Your Vows Into Visual Poetry</h1>
+            <p class="hero-subtitle">Premier Wedding Photography across INDIA & UAE</p>
+            <div class="hero-social-icons">
+                <a href="https://wa.me/+919496362042" target="_blank" class="hero-social-link" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/sd._photographyinsta/?hl=en" target="_blank" class="hero-social-link" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/sijudossphotography" target="_blank" class="hero-social-link" aria-label="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- What We Do Section -->
+    <section id="what-we-do" class="what-we-do fade-in" style="background-image: url('{% static 'images/banner/baground/2.JPG' %}') !important; background-size: cover !important; background-position: center !important; background-attachment: fixed !important; position: relative;">
+        <div class="what-we-do-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.85); z-index: 1;"></div>
+        <div class="what-we-do-content" style="position: relative; z-index: 2;">
+            <div class="what-we-do-text">
+                <div class="what-we-do-headline-wrapper">
+                    <h2 class="what-we-do-headline">Capturing Love, Light &amp; Legacy</h2>
+                    <div class="what-we-do-underline"></div>
+                </div>
+                
+                <div class="what-we-do-paragraphs">
+                    <p>We specialize in timeless wedding photography that tells your story through elegant, emotion-filled frames. From vibrant celebrations in <strong>Bangalore</strong> and <strong>Hyderabad</strong> to traditional ceremonies in <strong>Chennai</strong> and <strong>Kerala</strong>, and luxurious destination weddings in <strong>Dubai</strong> — our mission is to document love with authenticity and artistic finesse across South India and the UAE.</p>
+                    
+                    <p>Whether it's a tech-savvy couple's modern wedding in Bangalore, a grand celebration in Hyderabad's palaces, a traditional Tamil wedding in Chennai, a backwater ceremony in Kerala, or a luxury destination wedding in Dubai — we're with you at every step. We offer candid photography, cinematic wedding films, destination wedding coverage, and tailored couple portraits that reflect the unique culture and beauty of each location.</p>
+                    
+                    <p>Our approach is simple: let moments unfold naturally. We blend into the background when needed, and step in with direction when it counts — capturing real smiles, honest tears, and the unscripted magic of your day across all our service locations. Every photo is crafted with detail, light, and a story that honors your heritage and love.</p>
+                </div>
+                
+                <div class="what-we-do-closing">
+                    <p class="closing-line">Your story is unique. Let's tell it with art, soul, and unforgettable imagery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Wedding Portfolio Section -->
+    <section id="portfolio" class="wedding-portfolio-section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Wedding Portfolio</h2>
+                <p class="section-subtitle">Capturing love stories across the world</p>
+            </div>
+            
+            <div class="couple-story-slider">
+                <div class="swiper couple-swiper">
+                    <div class="swiper-wrapper">
+                        {% for couple in slider_couples %}
+                        <div class="swiper-slide couple-story-slide">
+                            <a href="{% url 'couple_detail' slug=couple.slug %}" style="display: contents;">
+                                <div class="couple-story-content">
+                                    <div class="couple-story-text">
+                                        <h3 class="couple-name">{{ couple.names }}</h3>
+                                    </div>
+                                    <div class="couple-story-image">
+                                        <img src="{{ couple.cover_photo.url }}" alt="{{ couple.names }}" class="couple-img">
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <!-- Add Navigation -->
+                    <div class="swiper-button-next couple-next"></div>
+                    <div class="swiper-button-prev couple-prev"></div>
+                    <!-- Add Pagination -->
+                    <div class="swiper-pagination couple-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Follow Our Journey Section -->
+    {% if random_photos %}
+    <section class="random-photos-section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Follow Our Journey</h2>
+                <p class="section-subtitle">A glimpse into our Instagram feed and beautiful stories we've documented</p>
+            </div>
+            
+            <div class="random-photos-grid">
+                {% for photo in random_photos %}
+                <div class="random-photo-item">
+                    <img src="{{ photo.get_image_url }}" alt="Instagram Photo {{ forloop.counter }}" loading="lazy">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Instagram Connect Button -->
+            <div class="instagram-button-container">
+                <a href="https://www.instagram.com/sd._photographyinsta/?hl=en" target="_blank" class="instagram-connect-btn">
+                    <i class="fab fa-instagram"></i>
+                    <span>Follow on Instagram</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Couples Say</h2>
+                <p class="section-subtitle">Real stories from real couples</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="swiper testimonial-swiper">
+                    <div class="swiper-wrapper">
+                        {% for testimonial in testimonials %}
+                        <div class="swiper-slide">
+                            <div class="testimonial-card centralised">
+                                <div class="testimonial-photo-name centralised">
+                                    {% if testimonial.photo %}
+                                        <img src="{{ testimonial.get_photo_url }}" alt="{{ testimonial.name }}" class="client-photo">
+                                    {% else %}
+                                        <div class="client-photo placeholder-photo"><i class="fas fa-user"></i></div>
+                                    {% endif %}
+                                    <h3 class="client-name">{{ testimonial.name }}</h3>
+                                </div>
+                                <div class="testimonial-info centralised">
+                                    <p class="client-role">{{ testimonial.role }}</p>
+                                    {% if testimonial.wedding_date %}
+                                    <p class="wedding-date">{{ testimonial.wedding_date|date:"F j, Y" }}</p>
+                                    {% endif %}
+                                </div>
+                                <div class="testimonial-rating centralised">
+                                    {% for i in "12345" %}
+                                    <i class="fas fa-star {% if forloop.counter <= testimonial.rating %}filled{% endif %}"></i>
+                                    {% endfor %}
+                                </div>
+                                <div class="testimonial-content centralised">
+                                    <p class="testimonial-text">"{{ testimonial.testimonial_text }}"</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        {% if testimonials|length < 6 %}
+                            {% for i in "123456" %}
+                                {% if testimonials|length < forloop.counter %}
+                                <div class="swiper-slide">
+                                    <div class="testimonial-card centralised">
+                                        <div class="testimonial-photo-name centralised">
+                                            <div class="client-photo placeholder-photo"><i class="fas fa-user"></i></div>
+                                            <h3 class="client-name">Demo Name</h3>
+                                        </div>
+                                        <div class="testimonial-info centralised">
+                                            <p class="client-role">Bride & Groom</p>
+                                            <p class="wedding-date">2024</p>
+                                        </div>
+                                        <div class="testimonial-rating centralised">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                        </div>
+                                        <div class="testimonial-content centralised">
+                                            <p class="testimonial-text">"SD Photography made our day unforgettable! The photos are stunning and the team was wonderful to work with."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <!-- Add Pagination -->
+                    <div class="swiper-pagination testimonial-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Achievements Section -->
+    <section class="achievements-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Journey in Numbers</h2>
+                <p class="section-subtitle">Years of capturing love stories and creating beautiful memories</p>
+            </div>
+            <div class="achievements-grid">
+                <div class="achievement-item">
+                    <div class="achievement-number" data-target="1000+">0</div>
+                    <div class="achievement-label">Happy Clients</div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-number" data-target="500+">0</div>
+                    <div class="achievement-label">Weddings Captured</div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-number" data-target="50+">0</div>
+                    <div class="achievement-label">Destinations</div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-number" data-target="15+">0</div>
+                    <div class="achievement-label">Years Experience</div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Reels Section -->
+    <section class="instagram-reels-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Behind the Scenes</h2>
+                <p class="section-subtitle">Watch our latest Instagram reels and see the magic in motion</p>
+            </div>
+            
+            <div class="reels-grid">
+                <!-- Reel 1 -->
+                <div class="reel-item">
+                    <div class="reel-video-container">
+                        <video class="reel-video" controls preload="metadata" autoplay muted loop>
+                            <source src="{% static 'videos/reels/reel_1.mp4' %}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="reel-overlay">
+                            <div class="reel-play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="reel-likes-overlay">
+                            <i class="fas fa-heart"></i>
+                            <span>2.5k</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reel 2 -->
+                <div class="reel-item">
+                    <div class="reel-video-container">
+                        <video class="reel-video" controls preload="metadata" autoplay muted loop>
+                            <source src="{% static 'videos/reels/reel_2.mp4' %}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="reel-overlay">
+                            <div class="reel-play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="reel-likes-overlay">
+                            <i class="fas fa-heart"></i>
+                            <span>1.8k</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reel 3 -->
+                <div class="reel-item">
+                    <div class="reel-video-container">
+                        <video class="reel-video" controls preload="metadata" autoplay muted loop>
+                            <source src="{% static 'videos/reels/reel_3.mp4' %}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="reel-overlay">
+                            <div class="reel-play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="reel-likes-overlay">
+                            <i class="fas fa-heart"></i>
+                            <span>3.2k</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reel 4 -->
+                <div class="reel-item">
+                    <div class="reel-video-container">
+                        <video class="reel-video" controls preload="metadata" autoplay muted loop>
+                            <source src="{% static 'videos/reels/reel_4.mp4' %}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="reel-overlay">
+                            <div class="reel-play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="reel-likes-overlay">
+                            <i class="fas fa-heart"></i>
+                            <span>2.1k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Instagram Connect Button -->
+            <div class="instagram-button-container">
+                <a href="https://www.instagram.com/sd._photographyinsta/reels/?hl=en" target="_blank" class="instagram-reels-btn">
+                    <i class="fab fa-instagram"></i>
+                    <span>Watch More Reels</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section" style="background-image: url('{% static 'images/banner/baground/3.jpg' %}') !important; background-size: cover !important; background-position: center !important; background-attachment: fixed !important; position: relative;">
+        <div class="faq-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.88); z-index: 1;"></div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Answers to common questions about our photography services</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3 class="faq-question" tabindex="0">How far in advance should we book you?</h3>
+                    <div class="faq-answer">We recommend booking as early as possible, especially for popular wedding dates. Most couples book 6-12 months in advance.</div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question" tabindex="0">Do you travel for destination weddings?</h3>
+                    <div class="faq-answer">Absolutely! We love to travel and are available for weddings across India and internationally. Travel and accommodation costs may apply.</div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question" tabindex="0">How many photos will we receive?</h3>
+                    <div class="faq-answer">You will receive a curated gallery of fully edited, high-resolution images. The number varies by package, but typically ranges from 400 to 800 photos for a full wedding day.</div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question" tabindex="0">When will we get our photos?</h3>
+                    <div class="faq-answer">Your online gallery will be ready within 4-6 weeks after your wedding. We always aim to deliver as quickly as possible without compromising quality.</div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question" tabindex="0">Can we request specific shots or poses?</h3>
+                    <div class="faq-answer">Of course! We encourage you to share your ideas and must-have shots. We'll also guide you for the best results while capturing candid moments throughout the day.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section fade-in" style="background-image: url('{% static 'images/banner/baground/4.JPG' %}') !important; background-size: cover !important; background-position: center !important; background-attachment: fixed !important; position: relative;">
+        <div class="contact-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); z-index: 1;"></div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <div class="section-header">
+                <h2 class="section-title" style="color: white;">Get In Touch</h2>
+                <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.9);">Let's create beautiful memories together</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-form-container">
+                    <div class="contact-form">
+                        <h3>Send us a message</h3>
+                        
+                        <!-- Success/Error Message Container -->
+                        <div id="formMessage" style="display: none;" class="alert">
+                            <i class="fas fa-info-circle"></i>
+                            <span id="messageText"></span>
+                        </div>
+                        
+                        <form class="contact-form-fields" method="POST" action="https://api.web3forms.com/submit" id="contactForm">
+                            <!-- Web3Forms Configuration -->
+                            <input type="hidden" name="access_key" value="09035cf4-06f3-4f4c-827c-0dcbcd69b798">
+                            <input type="hidden" name="subject" value="🎉 New Wedding Photography Inquiry - SD Photography">
+                            <input type="hidden" name="from_name" value="SD Photography Website">
+                            <input type="hidden" name="redirect" value="false">
+                            <!-- Honeypot for spam protection -->
+                            <input type="text" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Full Name *</label>
+                                    <input type="text" id="name" name="name" class="form-control" placeholder="Your full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="Your phone number (optional)">
+                                </div>
+                                <div class="form-group">
+                                    <label for="wedding_date">Wedding Date</label>
+                                    <input type="date" id="wedding_date" name="wedding_date" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="service_required">Service Required</label>
+                                    <select id="service_required" name="service_required" class="form-control">
+                                        <option value="">Select a service</option>
+                                        <option value="wedding-photography">Wedding Photography</option>
+                                        <option value="engagement-session">Engagement Session</option>
+                                        <option value="pre-wedding-shoot">Pre-Wedding Shoot</option>
+                                        <option value="portrait-session">Portrait Session</option>
+                                        <option value="destination-wedding">Destination Wedding</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="wedding_venue">Wedding Venue</label>
+                                    <input type="text" id="wedding_venue" name="wedding_venue" class="form-control" placeholder="Enter venue name or location">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" class="form-control" rows="5" placeholder="Tell us about your special day and any specific requirements..." required></textarea>
+                            </div>
+                            
+                            <!-- Honeypot spam protection -->
+                            <input type="text" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+                            
+                            <button type="submit" class="contact-submit-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Page-specific JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Video error handling
+    const video = document.querySelector('.hero-video');
+    const fallback = document.querySelector('.video-fallback');
+    
+    if (video && fallback) {
+        // Handle video loading errors
+        video.addEventListener('error', function() {
+            console.log('❌ Video failed to load, showing fallback image');
+            fallback.style.display = 'block';
+            video.style.display = 'none';
+        });
+        
+        // Handle video load success
+        video.addEventListener('loadeddata', function() {
+            console.log('✅ Video loaded successfully');
+            fallback.style.display = 'none';
+        });
+        
+        // Check if video is actually playing
+        video.addEventListener('canplay', function() {
+            console.log('▶️ Video can play');
+        });
+        
+        // Fallback for browsers that don't support autoplay
+        setTimeout(function() {
+            if (video.readyState === 0) {
+                console.log('⚠️ Video not loading, showing fallback');
+                fallback.style.display = 'block';
+                video.style.display = 'none';
+            }
+        }, 3000);
+    }
+    
+    // Testimonials Slider
+    const testimonialSwiper = new Swiper('.testimonial-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.testimonial-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 30,
+            },
+            1024: {
+                slidesPerView: 3,
+                spaceBetween: 40,
+            }
+        }
+    });
+
+    // Wedding Portfolio Slider
+    const coupleSwiper = new Swiper('.couple-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        loop: true,
+        autoplay: {
+            delay: 4000,
+            disableOnInteraction: false,
+        },
+        navigation: {
+            nextEl: '.couple-next',
+            prevEl: '.couple-prev',
+        },
+        pagination: {
+            el: '.couple-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 20,
+            },
+            1024: {
+                slidesPerView: 4,
+                spaceBetween: 20,
+            }
+        }
+    });
+
+    // FAQ Functionality
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', function() {
+            const faqItem = this.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all other FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle current FAQ item
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        });
+        
+        // Add keyboard support for accessibility
+        question.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+    });
+
+    // Statistics Counter Animation
+    function animateCounter(element, target, duration = 2000) {
+        const originalTarget = element.getAttribute('data-target');
+        const hasPlus = originalTarget.includes('+');
+        const numericTarget = parseInt(originalTarget.replace('+', ''));
+        
+        let start = 0;
+        const increment = numericTarget / (duration / 16);
+        
+        function updateCounter() {
+            start += increment;
+            if (start < numericTarget) {
+                const currentNumber = Math.floor(start);
+                element.innerHTML = currentNumber + (hasPlus ? '<span class="plus-symbol">+</span>' : '');
+                requestAnimationFrame(updateCounter);
+            } else {
+                element.innerHTML = numericTarget + (hasPlus ? '<span class="plus-symbol">+</span>' : '');
+            }
+        }
+        
+        updateCounter();
+    }
+
+    // Intersection Observer for achievements animation
+    const achievementsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const achievementItem = entry.target;
+                const numberElement = achievementItem.querySelector('.achievement-number');
+                const targetValue = numberElement.getAttribute('data-target');
+                
+                achievementItem.classList.add('animate');
+                animateCounter(numberElement, targetValue);
+                
+                // Only animate once
+                achievementsObserver.unobserve(achievementItem);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    // Observe all achievement items
+    document.querySelectorAll('.achievement-item').forEach(item => {
+        achievementsObserver.observe(item);
+    });
+
+    // Home page navbar debugging
+    console.log('Home page loaded - checking navbar elements...');
+    const homeNavToggle = document.getElementById('nav-toggle');
+    const homeNavMenu = document.getElementById('nav-menu');
+    
+    if (homeNavToggle && homeNavMenu) {
+        console.log('✅ Home page: Navbar elements found successfully');
+        // Ensure navbar is always accessible on home page
+        homeNavToggle.style.pointerEvents = 'auto';
+        homeNavToggle.style.cursor = 'pointer';
+    } else {
+        console.warn('⚠️ Home page: Navbar elements not found');
+    }
+
+    // Web3Forms Contact Form Handler with Better UX
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    const messageText = document.getElementById('messageText');
+    
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            console.log('📧 Submitting contact form to Web3Forms...');
+            
+            // Show "sending" message immediately
+            showMessage('📤 Sending your message, please wait...', 'info');
+            
+            // Show loading state on button
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Get form data
+            const formData = new FormData(contactForm);
+            
+            // Log form data for debugging
+            console.log('📧 Submitting to Web3Forms...');
+            for (let [key, value] of formData.entries()) {
+                console.log(`  ${key}: ${value}`);
+            }
+            
+            // Submit to Web3Forms
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                console.log('📡 Response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('📧 Web3Forms response:', data);
+                
+                if (data.success) {
+                    // Clear any existing message first
+                    formMessage.style.display = 'none';
+                    
+                    // Show success message with delay to ensure it's visible
+                    setTimeout(() => {
+                        showMessage('✅ Message sent successfully! We will contact you within 24 hours.', 'success');
+                        contactForm.reset();
+                        console.log('✅ Email sent via Web3Forms to sdphotographya@gmail.com');
+                    }, 100);
+                } else {
+                    // Handle Web3Forms errors
+                    const errorMsg = data.message || 'Unknown error occurred';
+                    console.error('❌ Web3Forms error:', errorMsg);
+                    showMessage('❌ Failed to send message. Please try again or contact us directly.', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('❌ Network error:', error);
+                // No popup message for network errors - silent handling
+            })
+            .finally(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        });
+    }
+    
+    function showMessage(text, type) {
+        console.log(`🔔 Showing message: ${text} (type: ${type})`);
+        
+        if (messageText && formMessage) {
+            messageText.textContent = text;
+            formMessage.className = `alert alert-${type}`;
+            formMessage.style.display = 'block';
+            formMessage.style.opacity = '1';
+            
+            console.log(`✅ Message displayed: ${formMessage.style.display}`);
+            
+            // Auto-hide after 8 seconds (longer for success messages)
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+                console.log('🔔 Message hidden');
+            }, 8000);
+            
+            // Scroll to message
+            formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            console.error('❌ Message elements not found!');
+        }
+    }
+});
+
+
+</script>
+
+<style>
+/* Form Message Alerts */
+.alert {
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form styling for the embedded contact form */
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Success/Error Message Styling */
+#formMessage {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#formMessage.alert-success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+#formMessage.alert-error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+#formMessage i {
+    font-size: 1.2rem;
+}
+
+/* Loading spinner animation */
+.fa-spin {
+    animation: fa-spin 1s infinite linear;
+}
+
+@keyframes fa-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+{% endblock %}
+

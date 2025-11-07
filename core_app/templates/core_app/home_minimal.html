@@ -1,0 +1,20 @@
+{% extends 'core_app/base_minimal.html' %}
+{% load static %}
+
+{% block title %}SD Photography - Home{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>Welcome to SD Photography</h1>
+    <p>This is a minimal test page to check if the basic template inheritance is working.</p>
+    <p>If you can see this content, the issue is likely with the CSS or JavaScript in the main templates.</p>
+    
+    <div style="margin-top: 2rem;">
+        <h2>Test Links:</h2>
+        <ul>
+            <li><a href="{% url 'about' %}">About Page</a></li>
+            <li><a href="{% url 'portfolio' %}">Portfolio Page</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %} 
